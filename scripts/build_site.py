@@ -151,6 +151,18 @@ RESEARCH_GRANTS = [
 
 # (中文成果, 英文成果)
 RESEARCH_AWARDS = [
+    ("2026年，论文“企业家精神对新质生产力的影响研究”获郑州市哲学社会科学优秀成果二等奖。",
+     "2026 — Second Prize, Outstanding Achievement Award in Philosophy and Social Sciences "
+     "of Zhengzhou City, for “The Impact of Entrepreneurship on New Quality Productive "
+     "Forces”."),
+    ("2024年，论文“宏观审慎工具与系统性金融风险研究”获河南省高等学校哲学社会科学优秀研究成果奖一等奖。",
+     "2024 — First Prize, Outstanding Research Achievement Award in Philosophy and Social "
+     "Sciences of Higher Education Institutions of Henan Province, for “Macroprudential "
+     "Tools and Systemic Financial Risk”."),
+    ("2022年，河南推动沿黄城市高质量发展的对策研究获河南省社会科学界联合会调研课题优秀调研成果一等奖。",
+     "2022 — First Prize, Outstanding Research Achievement of Survey Projects, Henan "
+     "Provincial Federation of Social Sciences, for “Countermeasures for Promoting "
+     "High-Quality Development of Cities along the Yellow River in Henan”."),
     ("2022年，论文“资产误定价、机构投资者与股价崩盘风险”获河南省教育厅优秀科技论文奖一等奖。",
      "2022 — First Prize, Outstanding Science and Technology Paper Award of the Henan "
      "Provincial Department of Education, for “Asset Mispricing, Institutional Investors "
