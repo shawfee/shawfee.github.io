@@ -141,12 +141,32 @@ RESEARCH_GRANTS = [
      "Environmental Governance Information Disclosure in the Yellow River Basin "
      "and High-Quality Corporate Development",
      "河南省哲学社会科学规划项目", "Philosophy and Social Science Planning Program of Henan Province",
-     "2020BJJ007", "ongoing"),
+     "2020BJJ007", "done"),
     ("数字经济下资本市场财务与会计研究",
      "Finance and Accounting in Capital Markets in the Digital Economy",
      "河南省高等学校哲学社会科学创新团队",
      "Innovation Team of Philosophy and Social Sciences, Higher Education Institutions of Henan Province",
      "", "ongoing"),
+]
+
+# (中文成果, 英文成果)
+RESEARCH_AWARDS = [
+    ("2022年，论文“资产误定价、机构投资者与股价崩盘风险”获河南省教育厅优秀科技论文奖一等奖。",
+     "2022 — First Prize, Outstanding Science and Technology Paper Award of the Henan "
+     "Provincial Department of Education, for “Asset Mispricing, Institutional Investors "
+     "and Stock Price Crash Risk”."),
+    ("2021年，论文“金融衍生工具与银行系统性风险”获河南省高等学校哲学社会科学优秀研究成果奖特等奖。",
+     "2021 — Special Prize, Outstanding Research Achievement Award in Philosophy and Social "
+     "Sciences of Higher Education Institutions of Henan Province, for “Financial Derivatives "
+     "and Bank Systemic Risk”."),
+    ("2015年，论文“两大法系会计法律制度：架构、特征与适应性效率”获2014年度中国会计学会优秀论文三等奖。",
+     "2015 — Third Prize, 2014 Outstanding Paper Award of the Accounting Society of China, "
+     "for “Accounting Legal Systems of the Two Major Legal Traditions: Structure, "
+     "Characteristics and Adaptive Efficiency”."),
+    ("2014年，论文“产权保护、公共领域与会计制度变迁”获2013年度中国会计学会优秀论文三等奖。",
+     "2014 — Third Prize, 2013 Outstanding Paper Award of the Accounting Society of China, "
+     "for “Property Rights Protection, the Public Domain and the Evolution of Accounting "
+     "Institutions”."),
 ]
 
 TEACHING_GRANTS = [
@@ -160,7 +180,7 @@ TEACHING_GRANTS = [
      "(Henan Graduate Education Reform and Quality Improvement Project)",
      "河南省专业学位研究生精品教学案例项目",
      "Henan Graduate Education Reform and Quality Improvement Project",
-     "YJS2022AL135", "ongoing"),
+     "YJS2022AL135", "done"),
     ("数字化背景下新形态教材和资源建设研究与实践——以《大数据与财务决策》为例",
      "Research and Practice on New-Form Textbooks and Resources in the Digital Context: "
      "The Case of Big Data and Financial Decision-Making",
@@ -243,8 +263,8 @@ ZH = {
     "alt_en": "https://shawfee.github.io/en/", "alt_zh": "https://shawfee.github.io/",
     "nav_label": "页面导航",
     "nav": [("about", "简介"), ("research", "研究方向"), ("pubs", "代表性论文"),
-            ("books", "著作与教材"), ("grants", "科研项目"), ("teaching", "教学与教研"),
-            ("contact", "联系方式")],
+            ("books", "著作与教材"), ("grants", "科研项目"), ("awards", "科研获奖"),
+            ("teaching", "教学与教研"), ("contact", "联系方式")],
     "h_about": "简介",
     "about": "张肖飞，博士（后），河南财经政法大学会计学院教授、博士生导师。曾在美国内华达大学里诺分校"
              "（University of Nevada, Reno）与爱尔兰卡罗理工学院（Institute of Technology, Carlow）"
@@ -254,6 +274,7 @@ ZH = {
     "h_pubs": "代表性论文",
     "h_books": "著作与教材",
     "h_grants": "科研项目",
+    "h_awards": "科研获奖",
     "h_teaching": "教学与教研",
     "h_contact": "联系方式",
     "h_ug": "本科生课程", "h_pg": "研究生课程",
@@ -282,8 +303,8 @@ EN = {
     "alt_en": "https://shawfee.github.io/en/", "alt_zh": "https://shawfee.github.io/",
     "nav_label": "Page navigation",
     "nav": [("about", "About"), ("research", "Research"), ("pubs", "Publications"),
-            ("books", "Books"), ("grants", "Grants"), ("teaching", "Teaching"),
-            ("contact", "Contact")],
+            ("books", "Books"), ("grants", "Grants"), ("awards", "Awards"),
+            ("teaching", "Teaching"), ("contact", "Contact")],
     "h_about": "About",
     "about": "Xiaofei Zhang (PhD) is a Professor and doctoral supervisor at the School of "
              "Accounting, Henan University of Economics and Law. He has been a visiting scholar at "
@@ -298,6 +319,7 @@ EN = {
     "h_pubs": "Selected Publications",
     "h_books": "Books & Textbooks",
     "h_grants": "Research Grants",
+    "h_awards": "Research Awards",
     "h_teaching": "Teaching & Teaching Reform",
     "h_contact": "Contact",
     "h_ug": "Undergraduate Courses", "h_pg": "Graduate Courses",
@@ -350,10 +372,10 @@ def render_grants(lang, items, T):
     return "\n".join(out)
 
 
-def render_achievements(lang):
+def render_achievements(lang, items):
     idx = 0 if lang == "zh" else 1
-    items = "\n".join(f"<li>{E(a[idx])}</li>" for a in TEACHING_ACHIEVEMENTS)
-    return f'<ul class="plain">\n{items}\n</ul>'
+    lis = "\n".join(f"<li>{E(a[idx])}</li>" for a in items)
+    return f'<ul class="plain">\n{lis}\n</ul>'
 
 
 def render_courses(lang, T):
@@ -440,6 +462,11 @@ def build(lang):
 {render_grants(lang, RESEARCH_GRANTS, T)}
   </section>
 
+  <section id="awards">
+    <h2>{E(T['h_awards'])}</h2>
+{render_achievements(lang, RESEARCH_AWARDS)}
+  </section>
+
   <section id="teaching">
     <h2>{E(T['h_teaching'])}</h2>
     {ug_html}
@@ -447,7 +474,7 @@ def build(lang):
     <h3>{E(T['h_tgrants'])}</h3>
 {render_grants(lang, TEACHING_GRANTS, T)}
     <h3>{E(T['h_tach'])}</h3>
-{render_achievements(lang)}
+{render_achievements(lang, TEACHING_ACHIEVEMENTS)}
   </section>
 
   <section id="contact">
